@@ -1,0 +1,119 @@
+{
+ "_nota": "Este es un perfil de EJEMPLO con datos inventados y genericos. Copialo a perfil.json (cp perfil.ejemplo.json perfil.json) y edita los campos con los tuyos. El motor lo lee sin argumentos o con --perfil RUTA / la variable de entorno RADAR_PERFIL.",
+ "version": "2026-01-01",
+ "fuente_cv": "cv-ejemplo.pdf (generico, 1 pagina)",
+ "identidad": {
+  "nombre": "Candidato de ejemplo",
+  "ubicacion": "Ciudad de Mexico (remoto)",
+  "zona": "CST (UTC-6)",
+  "idiomas": [
+   "Espanol nativo",
+   "Ingles fluido (C1+ escrito y verbal)"
+  ]
+ },
+ "titulos_equivalentes": [
+  "customer support representative",
+  "customer service representative",
+  "customer experience specialist",
+  "customer success specialist",
+  "client operations specialist",
+  "operations coordinator",
+  "support operations analyst",
+  "technical support specialist",
+  "tier 1 support",
+  "bilingual support",
+  "ai operations specialist",
+  "ai data evaluator",
+  "content reviewer",
+  "trust and safety associate",
+  "onboarding specialist",
+  "back office analyst"
+ ],
+ "competencias_cv": [
+  "bilingual support phone chat email",
+  "complaint resolution and de-escalation",
+  "ticketing queues and crm tools",
+  "follow-up escalation and case ownership",
+  "billing questions refunds and damage claims",
+  "order tracking and fulfillment follow-up",
+  "dispatch and real-time problem resolution",
+  "customer and supplier coordination",
+  "ai output review grounding tone accuracy",
+  "policy-based content evaluation",
+  "process documentation and automation",
+  "sop writing",
+  "reporting and operations metrics"
+ ],
+ "herramientas": [
+  "zendesk",
+  "intercom",
+  "freshdesk",
+  "shopify",
+  "recharge",
+  "salesforce",
+  "hubspot",
+  "jira",
+  "slack",
+  "google sheets",
+  "excel",
+  "notion",
+  "crm",
+  "ticketing",
+  "api",
+  "sql",
+  "dashboard",
+  "powerbi",
+  "looker"
+ ],
+ "seniority": {
+  "anios_experiencia_total": 5,
+  "anios_soporte_ops": 4,
+  "nivel": "individual contributor / especialista"
+ },
+ "filtros_duros": {
+  "modalidad": "remoto desde Mexico, hibrido o presencial en CDMX (traslado corto)",
+  "horario": "salida a mas tardar 17:00 hora local; asincrono tambien vale",
+  "salida_max_cdmx": "17:00",
+  "horas_semana_min": 35,
+  "paga_mensual_min_usd": 1500,
+  "prohibido": [
+   "ventas",
+   "outbound",
+   "cold calling",
+   "cuota",
+   "comision"
+  ],
+  "nota_horario": "Salida normal 17:00 hora local. Lo que se descarta: nocturnos, rotativos, fines de semana obligatorios y turnos que empiecen despues de las 10:00.",
+  "salida_excepcion_cdmx": "18:00"
+ },
+ "turnos": {
+  "acepta_nocturnos": false,
+  "acepta_turnos_rotativos": false,
+  "nota": "Los turnos nocturnos o rotativos chocan con la salida de tarde. Si algun dia se aceptan, poner en true para que gate_turnos deje de filtrar."
+ },
+ "exclusiones_titulo": [
+  "sales",
+  "account executive",
+  "sdr",
+  "business development",
+  "recruiter",
+  "talent acquisition",
+  "commission",
+  "quota",
+  "director",
+  "vp ",
+  "head of",
+  "chief",
+  "principal engineer",
+  "developer",
+  "software engineer",
+  "data engineer",
+  "devops"
+ ],
+ "pesos_score": {
+  "responsabilidades": 0.4,
+  "herramientas": 0.25,
+  "seniority": 0.2,
+  "idioma_mercado": 0.15
+ }
+}

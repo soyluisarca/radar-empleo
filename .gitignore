@@ -1,0 +1,16 @@
+# Datos personales y de estado (NO se publican)
+perfil.json
+aplicadas.json
+watchlist.json
+manual_*.json
+probe_boards.json
+
+# Caché y resultados de corridas (grandes y con datos reales)
+ats_cache.json
+corridas/
+
+# Python
+__pycache__/
+*.py[cod]
+*.bak
+*.bak-*

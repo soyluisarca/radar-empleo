@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de empleo remoto — demo</title>
+<style>
+  :root {
+    --acento: #14532d;        /* verde oscuro */
+    --acento-suave: #dcfce7;
+    --texto: #1a1a1a;
+    --muted: #5b6470;
+    --linea: #e5e7eb;
+    --fondo: #ffffff;
+    --rojo: #b91c1c;
+    --ambar: #b45309;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 56px; }
+  header h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 4px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  h2 { font-size: 1.05rem; margin: 40px 0 12px; letter-spacing: -.01em; }
+  h2 .hint { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  .card { border: 1px solid var(--linea); border-radius: 12px; padding: 20px; }
+
+  /* embudo */
+  .funnel { display: grid; gap: 14px; }
+  .fstep { }
+  .fstep .fcaps { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .fstep .fname { font-size: .9rem; color: var(--muted); }
+  .fstep .fnum { font-weight: 700; font-size: 1.15rem; }
+  .ftrack { height: 30px; background: #f1f5f2; border-radius: 8px; overflow: hidden; }
+  .ffill { height: 100%; background: var(--acento); border-radius: 8px; transition: none; }
+  .ffill.soft { background: #2f7d4f; }
+  .ffill.mid { background: #1f6b43; }
+  .ffill.final { background: var(--acento); }
+  .fnote { color: var(--muted); font-size: .82rem; margin-top: 4px; }
+
+  /* motivos */
+  ul.motivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .mrow { display: grid; grid-template-columns: minmax(0, 1fr) 3fr auto; align-items: center; gap: 12px; }
+  .mlabel { font-size: .86rem; color: var(--texto); overflow-wrap: anywhere; }
+  .mtrack { height: 16px; background: #f1f5f2; border-radius: 5px; overflow: hidden; display: block; }
+  .mbar { display: block; height: 100%; background: var(--acento); opacity: .85; border-radius: 5px; }
+  .mcount { font-size: .86rem; font-weight: 600; min-width: 3.5em; text-align: right; }
+
+  /* tabla */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--linea); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+  thead th { text-align: left; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--linea); white-space: nowrap; background: #fafafa; }
+  tbody td { padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.num { text-align: right; white-space: nowrap; }
+  td.score { font-weight: 700; }
+  .pill { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; letter-spacing: .02em; }
+  .pill.verde { background: var(--acento-suave); color: var(--acento); }
+  .pill.ambar { background: #fef3c7; color: var(--ambar); }
+  .pill.rojo { background: #fee2e2; color: var(--rojo); }
+
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--muted); font-size: .8rem; }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 22px 14px 44px; }
+    header h1 { font-size: 1.28rem; }
+    .mrow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .mcount { text-align: left; }
+    .mtrack { height: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Radar de empleo remoto para LATAM</h1>
+    <p>Barrido de fuentes → filtros duros → orden por encaje contra el perfil.</p>
+  </header>
+
+  <h2>Embudo de una corrida <span class="hint">qué tanto se recorta</span></h2>
+  <div class="card">
+    <div class="funnel">
+      <div class="fstep">
+        <div class="fcaps"><span class="fname">Vacantes crudas de las fuentes</span><span class="fnum">10,931</span></div>
+        <div class="ftrack"><div class="ffill soft" style="width:100%"></div></div>
+      </div>
+      <div class="fstep">
+        <div class="fcaps"><span class="fname">Después de deduplicar</span><span class="fnum">8,601</span></div>
+        <div class="ftrack"><div class="ffill mid" style="width:78.7%"></div></div>
+        <div class="fnote">2,330 duplicadas descartadas.</div>
+      </div>
+      <div class="fstep">
+        <div class="fcaps"><span class="fname">Pasan todos los filtros duros</span><span class="fnum">24</span></div>
+        <div class="ftrack"><div class="ffill" style="width:0.4%"></div></div>
+      </div>
+      <div class="fstep">
+        <div class="fcaps"><span class="fname">Frescas dentro de la ventana de 72 h</span><span class="fnum">1</span></div>
+        <div class="ftrack"><div class="ffill final" style="width:0.3%"></div></div>
+        <div class="fnote">Las barras están a escala real del total; por eso las últimas son casi hilos.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Motivos de descarte <span class="hint">8,575 descartadas en total</span></h2>
+  <div class="card">
+    <ul class="motivos">
+<li class="mrow"><span class="mlabel">País no elegible</span><span class="mtrack"><span class="mbar" style="width:100.00%"></span></span><span class="mcount">6,970</span></li>
+<li class="mrow"><span class="mlabel">No declara remoto</span><span class="mtrack"><span class="mbar" style="width:8.28%"></span></span><span class="mcount">577</span></li>
+<li class="mrow"><span class="mlabel">Título fuera de familia</span><span class="mtrack"><span class="mbar" style="width:5.82%"></span></span><span class="mcount">406</span></li>
+<li class="mrow"><span class="mlabel">Presencial/híbrido sin sede CDMX/Edomex</span><span class="mtrack"><span class="mbar" style="width:5.58%"></span></span><span class="mcount">389</span></li>
+<li class="mrow"><span class="mlabel">Título fuera de perfil</span><span class="mtrack"><span class="mbar" style="width:2.96%"></span></span><span class="mcount">206</span></li>
+<li class="mrow"><span class="mlabel">Pide otro idioma</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">10</span></li>
+<li class="mrow"><span class="mlabel">La vacante se basa en otro país</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">6</span></li>
+<li class="mrow"><span class="mlabel">El ATS la ubica en otro país</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">4</span></li>
+<li class="mrow"><span class="mlabel">Presencial fuera de CDMX</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">3</span></li>
+<li class="mrow"><span class="mlabel">Turnos nocturnos o rotativos / disponibilidad amplia</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">2</span></li>
+<li class="mrow"><span class="mlabel">Termina después de 17:00</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">1</span></li>
+<li class="mrow"><span class="mlabel">Años irreales</span><span class="mtrack"><span class="mbar" style="width:0.60%"></span></span><span class="mcount">1</span></li>
+    </ul>
+  </div>
+
+  <h2>Primeras filas del reporte</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Sem</th><th>Días</th><th>Empresa</th><th>Puesto</th><th>Ubicación</th><th>Salario</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+<tr><td><span class="pill verde">VERDE</span></td><td class="num">1</td><td>Dropbox</td><td>Product Support Representative</td><td>Remote - Mexico City, Mexico</td><td class="num">no publicado</td><td class="num score">51</td></tr>
+<tr><td><span class="pill rojo">ROJO</span></td><td class="num">45</td><td>Flag Theory</td><td>Customer Onboarding Specialist</td><td>Anywhere in the World</td><td class="num">no publicado</td><td class="num score">98</td></tr>
+<tr><td><span class="pill rojo">ROJO</span></td><td class="num">57</td><td>MongoDB</td><td>Operations Specialist, Technical Services</td><td>Mexico City</td><td class="num">no publicado</td><td class="num score">94</td></tr>
+<tr><td><span class="pill rojo">ROJO</span></td><td class="num">256</td><td>Stripe</td><td>Fraud Operations Team Lead</td><td>Mexico City</td><td class="num">no publicado</td><td class="num score">72</td></tr>
+<tr><td><span class="pill rojo">ROJO</span></td><td class="num">66</td><td>Twilio</td><td>Billing Operations Analyst 1</td><td>Remote - Mexico</td><td class="num">no publicado</td><td class="num score">67</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Datos de una corrida real del 12 de diciembre de 2026. Demo estático, sin dependencias.
+  </footer>
+</div>
+</body>
+</html>
