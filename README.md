@@ -30,6 +30,8 @@ Corrida del 14 de diciembre de 2026: **669 vacantes exportadas** de las 10,936 c
 
 Lo que hay que saber antes de usarla: la cobertura está sesgada. El 82% del catálogo viene de la lista de 71 pizarras de empresas incluidas a mano, y diez empresas concentran el 70% de las vacantes. Sirve para trabajo remoto en USD en empresas globales de tecnología; no representa el mercado laboral local ni las pymes sin ATS público. El sesgo está documentado y medido, no escondido.
 
+`demo/` es el primer prototipo visual, hecho antes de `web/`. Se conserva como referencia de la evolución; la versión que cuenta es `web/`.
+
 ## Por qué existe
 
 Quien busca trabajo remoto desde LATAM se topa una y otra vez con lo mismo: una vacante que dice "Remote", y al leer las letras chiquitas dice *"must be based in the United States"*. Filtrar eso a mano, fuente por fuente, todos los días, no escala. Este motor hace ese primer recorte de forma automática y deja solo lo que de verdad es elegible, ordenado por encaje.
