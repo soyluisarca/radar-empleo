@@ -1,0 +1,21 @@
+{
+ "generado": "2026-12-14",
+ "corrida": "2026-12-14_0903",
+ "crudas": 669,
+ "unicas": 669,
+ "elegibles": 669,
+ "frescas": 69,
+ "por_familia": {
+  "ingenieria": 237,
+  "otro": 139,
+  "ventas": 116,
+  "soporte": 49,
+  "operaciones": 41,
+  "marketing": 25,
+  "finanzas": 17,
+  "diseno": 15,
+  "datos": 13,
+  "producto": 11,
+  "rrhh": 6
+ }
+}

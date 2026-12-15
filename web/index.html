@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de empleo remoto</title>
+<meta name="description" content="Vacantes remotas para LATAM revisadas una por una. Filtra las que sí son para ti. Sin registro, sin costo.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cabecera">
+    <h1>Radar de empleo remoto</h1>
+    <p class="bajada"><span id="total-vacantes">…</span> vacantes remotas revisadas. Filtra las que sí son para ti.</p>
+  </header>
+
+  <form id="form-perfil" class="panel" autocomplete="off">
+    <div class="grid">
+
+      <div class="campo">
+        <label for="pais">Dónde vives</label>
+        <select id="pais" name="pais">
+          <option value="mexico" selected>México</option>
+          <option value="argentina">Argentina</option>
+          <option value="colombia">Colombia</option>
+          <option value="chile">Chile</option>
+          <option value="peru">Perú</option>
+          <option value="espana">España</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="salida">A qué hora quieres terminar</label>
+        <select id="salida" name="salida">
+          <option>15:00</option><option>16:00</option>
+          <option selected>17:00</option>
+          <option>18:00</option><option>19:00</option>
+          <option>20:00</option><option>21:00</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="pagaMin">Sueldo mínimo mensual en USD</label>
+        <input id="pagaMin" name="pagaMin" type="number" min="0" step="100" value="1500" inputmode="numeric">
+      </div>
+
+      <div class="campo">
+        <label for="anios">Años de experiencia</label>
+        <select id="anios" name="anios">
+          <option value="1">0 a 1</option>
+          <option value="3" selected>2 a 4</option>
+          <option value="7">5 a 9</option>
+          <option value="10">10+</option>
+        </select>
+      </div>
+
+      <div class="campo campo-ancho">
+        <span class="label">Qué puestos buscas</span>
+        <div class="chips" id="chips-familias">
+          <label class="chip"><input type="checkbox" name="familias" value="soporte" checked><span>Soporte</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="datos"><span>Datos</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="ingenieria"><span>Ingeniería</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="producto"><span>Producto</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="diseno"><span>Diseño</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="marketing"><span>Marketing</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="finanzas"><span>Finanzas</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="rrhh"><span>Recursos Humanos</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="operaciones"><span>Operaciones</span></label>
+          <label class="chip"><input type="checkbox" name="familias" value="ventas"><span>Ventas</span></label>
+          <label class="chip chip-todas"><input type="checkbox" id="familia-todas" name="familias" value="todas"><span>Todas</span></label>
+        </div>
+      </div>
+
+      <div class="campo campo-ancho">
+        <span class="label">Qué herramientas dominas</span>
+        <div class="chips chips-tools" id="chips-herramientas"></div>
+        <div class="agregar">
+          <input id="herramienta-libre" type="text" placeholder="Otra herramienta (ej. Excel)" maxlength="40">
+          <button type="button" id="btn-agregar" class="boton-sec">Agregar</button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <span class="label">Qué NO aceptas</span>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="evita" value="ventas"><span>Ventas o outbound</span></label>
+          <label class="check"><input type="checkbox" name="evita" value="nocturno"><span>Turnos nocturnos</span></label>
+          <label class="check"><input type="checkbox" name="evita" value="presencial"><span>Presencial</span></label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <span class="label">Idioma de la vacante</span>
+        <div class="checks">
+          <label class="check"><input type="radio" name="idioma" value="es" checked><span>Español</span></label>
+          <label class="check"><input type="radio" name="idioma" value="en"><span>Inglés</span></label>
+          <label class="check"><input type="radio" name="idioma" value="ambos"><span>Ambos</span></label>
+        </div>
+      </div>
+
+    </div>
+
+    <button type="submit" class="boton-principal">Ver mis vacantes</button>
+  </form>
+
+  <section id="resultados" class="resultados" hidden>
+    <div class="contador" id="contador" aria-live="polite"></div>
+    <div id="lista" class="lista"></div>
+    <div id="vacio" class="vacio" hidden>
+      <p>Nadie cumple todo. Prueba quitar el sueldo mínimo o agregar otra familia de puestos.</p>
+      <button type="button" id="btn-relajar" class="boton-sec">Relajar filtros</button>
+    </div>
+  </section>
+
+  <footer class="pie">
+    Datos de una corrida real. Sin registro, sin costo. Código abierto.
+  </footer>
+
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ El problema que ataca es muy concreto: muchos tableros prometen "remoto" y luego
 
 ## Qué hace
 
-Barre seis fuentes de vacantes remotas (RemoteOK, Remotive, Jobicy, Himalayas, We Work Remotely y una lista de tableros de empresas vía sus ATS), normaliza todo a una misma forma y lo deduplica por empresa + puesto. Después aplica una batería de filtros duros (los "gates") y, a las que sobreviven, les calcula un score de encaje contra el perfil del candidato.
+Barre siete fuentes de vacantes remotas (RemoteOK, Remotive, Jobicy, Himalayas, We Work Remotely, LinkedIn y una lista de tableros de empresas vía sus ATS), normaliza todo a una misma forma y lo deduplica por empresa + puesto. Después aplica una batería de filtros duros (los "gates") y, a las que sobreviven, les calcula un score de encaje contra el perfil del candidato.
 
 El resultado es un reporte con las vacantes ordenadas por semáforo de frescura y por score, más un embudo que explica por qué se descartó cada cosa. No inventa datos: si una fuente no publica salario, la columna dice `no publicado`.
 
@@ -21,6 +21,14 @@ Tres filas de ejemplo, tomadas de una corrida real:
 | Stripe | Fraud Operations Team Lead | Mexico City | 256 | 72 |
 
 La columna **Días** es la antigüedad desde que se publicó. Las que pasan de 3 días se marcan como *fuera de ventana* (rojo): siguen existiendo, pero conviene revisarlas antes de invertir tiempo, porque pueden estar ya cerradas.
+
+## La versión web
+
+`exportar_web.py` convierte una corrida en un catálogo estático para navegador: `web/data/vacantes.json` más una página que filtra en el cliente, sin backend ni base de datos. Se eligió así a propósito: el archivo se regenera con cada corrida y el sitio se sirve como estático.
+
+Corrida del 14 de diciembre de 2026: **669 vacantes exportadas** de las 10,936 crudas, repartidas en once familias por título. Desde México pasan 443; desde el resto de LATAM, 359.
+
+Lo que hay que saber antes de usarla: la cobertura está sesgada. El 82% del catálogo viene de la lista de 71 pizarras de empresas incluidas a mano, y diez empresas concentran el 70% de las vacantes. Sirve para trabajo remoto en USD en empresas globales de tecnología; no representa el mercado laboral local ni las pymes sin ATS público. El sesgo está documentado y medido, no escondido.
 
 ## Por qué existe
 
@@ -116,6 +124,8 @@ Los resultados se guardan en `corridas/` como `.md` (reporte legible) y `.json` 
 - Las fechas del ATS vienen del proveedor. Si el proveedor reporta mal la fecha de publicación, el semáforo de frescura hereda ese error.
 - Si una fuente no publica salario, la columna dice `no publicado`. El motor nunca rellena ese dato.
 - El score es una heurística de encaje por palabras clave, no una predicción de que te vayan a contratar. Sirve para ordenar, no para decidir solo.
+- La cobertura no es neutral: la lista de empresas la eligió una persona. Ver la sección de la versión web para los números del sesgo.
+- Las vacantes viejas no se pueden dar por cerradas ni por abiertas. En una muestra de 60 con más de 90 días, ninguna mostraba aviso de cierre, pero eso solo dice que la URL sigue viva.
 
 ## Licencia
 

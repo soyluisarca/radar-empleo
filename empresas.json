@@ -1,0 +1,428 @@
+[
+ {
+  "empresa": "gitlab",
+  "ats": "greenhouse",
+  "slug": "gitlab",
+  "vacantes": 234
+ },
+ {
+  "empresa": "canonical",
+  "ats": "greenhouse",
+  "slug": "canonical",
+  "vacantes": 319
+ },
+ {
+  "empresa": "intercom",
+  "ats": "greenhouse",
+  "slug": "intercom",
+  "vacantes": 132
+ },
+ {
+  "empresa": "stripe",
+  "ats": "greenhouse",
+  "slug": "stripe",
+  "vacantes": 729
+ },
+ {
+  "empresa": "smartsheet",
+  "ats": "greenhouse",
+  "slug": "smartsheet",
+  "vacantes": 76
+ },
+ {
+  "empresa": "elationhealth",
+  "ats": "greenhouse",
+  "slug": "elationhealth",
+  "vacantes": 13
+ },
+ {
+  "empresa": "mercury",
+  "ats": "greenhouse",
+  "slug": "mercury",
+  "vacantes": 64
+ },
+ {
+  "empresa": "samsara",
+  "ats": "greenhouse",
+  "slug": "samsara",
+  "vacantes": 312
+ },
+ {
+  "empresa": "cloudbeds",
+  "ats": "greenhouse",
+  "slug": "cloudbeds",
+  "vacantes": 46
+ },
+ {
+  "empresa": "turing",
+  "ats": "greenhouse",
+  "slug": "turing",
+  "vacantes": 30
+ },
+ {
+  "empresa": "appen",
+  "ats": "greenhouse",
+  "slug": "appen",
+  "vacantes": 18
+ },
+ {
+  "empresa": "toloka",
+  "ats": "greenhouse",
+  "slug": "toloka",
+  "vacantes": 13
+ },
+ {
+  "empresa": "invisible",
+  "ats": "greenhouse",
+  "slug": "invisible",
+  "vacantes": 5
+ },
+ {
+  "empresa": "datadog",
+  "ats": "greenhouse",
+  "slug": "datadog",
+  "vacantes": 385
+ },
+ {
+  "empresa": "twilio",
+  "ats": "greenhouse",
+  "slug": "twilio",
+  "vacantes": 106
+ },
+ {
+  "empresa": "mongodb",
+  "ats": "greenhouse",
+  "slug": "mongodb",
+  "vacantes": 441
+ },
+ {
+  "empresa": "elastic",
+  "ats": "greenhouse",
+  "slug": "elastic",
+  "vacantes": 339
+ },
+ {
+  "empresa": "figma",
+  "ats": "greenhouse",
+  "slug": "figma",
+  "vacantes": 148
+ },
+ {
+  "empresa": "brex",
+  "ats": "greenhouse",
+  "slug": "brex",
+  "vacantes": 269
+ },
+ {
+  "empresa": "ramp",
+  "ats": "greenhouse",
+  "slug": "ramp",
+  "vacantes": 1
+ },
+ {
+  "empresa": "scaleai",
+  "ats": "greenhouse",
+  "slug": "scaleai",
+  "vacantes": 161
+ },
+ {
+  "empresa": "anthropic",
+  "ats": "greenhouse",
+  "slug": "anthropic",
+  "vacantes": 703
+ },
+ {
+  "empresa": "airtable",
+  "ats": "greenhouse",
+  "slug": "airtable",
+  "vacantes": 11
+ },
+ {
+  "empresa": "asana",
+  "ats": "greenhouse",
+  "slug": "asana",
+  "vacantes": 111
+ },
+ {
+  "empresa": "calendly",
+  "ats": "greenhouse",
+  "slug": "calendly",
+  "vacantes": 2
+ },
+ {
+  "empresa": "descope",
+  "ats": "greenhouse",
+  "slug": "descope",
+  "vacantes": 8
+ },
+ {
+  "empresa": "okta",
+  "ats": "greenhouse",
+  "slug": "okta",
+  "vacantes": 346
+ },
+ {
+  "empresa": "cloudflare",
+  "ats": "greenhouse",
+  "slug": "cloudflare",
+  "vacantes": 545
+ },
+ {
+  "empresa": "fastly",
+  "ats": "greenhouse",
+  "slug": "fastly",
+  "vacantes": 52
+ },
+ {
+  "empresa": "klaviyo",
+  "ats": "greenhouse",
+  "slug": "klaviyo",
+  "vacantes": 125
+ },
+ {
+  "empresa": "braze",
+  "ats": "greenhouse",
+  "slug": "braze",
+  "vacantes": 380
+ },
+ {
+  "empresa": "mixpanel",
+  "ats": "greenhouse",
+  "slug": "mixpanel",
+  "vacantes": 43
+ },
+ {
+  "empresa": "instacart",
+  "ats": "greenhouse",
+  "slug": "instacart",
+  "vacantes": 109
+ },
+ {
+  "empresa": "payoneer",
+  "ats": "greenhouse",
+  "slug": "payoneer",
+  "vacantes": 95
+ },
+ {
+  "empresa": "wise",
+  "ats": "greenhouse",
+  "slug": "wise",
+  "vacantes": 18
+ },
+ {
+  "empresa": "coinbase",
+  "ats": "greenhouse",
+  "slug": "coinbase",
+  "vacantes": 253
+ },
+ {
+  "empresa": "dropbox",
+  "ats": "greenhouse",
+  "slug": "dropbox",
+  "vacantes": 92
+ },
+ {
+  "empresa": "salesloft",
+  "ats": "greenhouse",
+  "slug": "salesloft",
+  "vacantes": 18
+ },
+ {
+  "empresa": "zoominfo",
+  "ats": "greenhouse",
+  "slug": "zoominfo",
+  "vacantes": 91
+ },
+ {
+  "empresa": "epicgames",
+  "ats": "greenhouse",
+  "slug": "epicgames",
+  "vacantes": 109
+ },
+ {
+  "empresa": "roblox",
+  "ats": "greenhouse",
+  "slug": "roblox",
+  "vacantes": 258
+ },
+ {
+  "empresa": "discord",
+  "ats": "greenhouse",
+  "slug": "discord",
+  "vacantes": 29
+ },
+ {
+  "empresa": "reddit",
+  "ats": "greenhouse",
+  "slug": "reddit",
+  "vacantes": 174
+ },
+ {
+  "empresa": "pinterest",
+  "ats": "greenhouse",
+  "slug": "pinterest",
+  "vacantes": 132
+ },
+ {
+  "empresa": "twitch",
+  "ats": "greenhouse",
+  "slug": "twitch",
+  "vacantes": 50
+ },
+ {
+  "empresa": "duolingo",
+  "ats": "greenhouse",
+  "slug": "duolingo",
+  "vacantes": 62
+ },
+ {
+  "empresa": "talkspace",
+  "ats": "greenhouse",
+  "slug": "talkspace",
+  "vacantes": 17
+ },
+ {
+  "empresa": "betterhelp",
+  "ats": "greenhouse",
+  "slug": "betterhelp",
+  "vacantes": 101
+ },
+ {
+  "empresa": "lattice",
+  "ats": "greenhouse",
+  "slug": "lattice",
+  "vacantes": 6
+ },
+ {
+  "empresa": "gusto",
+  "ats": "greenhouse",
+  "slug": "gusto",
+  "vacantes": 80
+ },
+ {
+  "empresa": "justworks",
+  "ats": "greenhouse",
+  "slug": "justworks",
+  "vacantes": 90
+ },
+ {
+  "empresa": "greenhouse",
+  "ats": "greenhouse",
+  "slug": "greenhouse",
+  "vacantes": 15
+ },
+ {
+  "empresa": "dialpad",
+  "ats": "greenhouse",
+  "slug": "dialpad",
+  "vacantes": 21
+ },
+ {
+  "empresa": "openai",
+  "ats": "ashby",
+  "slug": "openai",
+  "vacantes": 895
+ },
+ {
+  "empresa": "notion",
+  "ats": "ashby",
+  "slug": "notion",
+  "vacantes": 170
+ },
+ {
+  "empresa": "linear",
+  "ats": "ashby",
+  "slug": "linear",
+  "vacantes": 31
+ },
+ {
+  "empresa": "posthog",
+  "ats": "ashby",
+  "slug": "posthog",
+  "vacantes": 11
+ },
+ {
+  "empresa": "supabase",
+  "ats": "ashby",
+  "slug": "supabase",
+  "vacantes": 80
+ },
+ {
+  "empresa": "clerk",
+  "ats": "ashby",
+  "slug": "clerk",
+  "vacantes": 2
+ },
+ {
+  "empresa": "ramp",
+  "ats": "ashby",
+  "slug": "ramp",
+  "vacantes": 189
+ },
+ {
+  "empresa": "replit",
+  "ats": "ashby",
+  "slug": "replit",
+  "vacantes": 38
+ },
+ {
+  "empresa": "vanta",
+  "ats": "ashby",
+  "slug": "vanta",
+  "vacantes": 50
+ },
+ {
+  "empresa": "langchain",
+  "ats": "ashby",
+  "slug": "langchain",
+  "vacantes": 106
+ },
+ {
+  "empresa": "modal",
+  "ats": "ashby",
+  "slug": "modal",
+  "vacantes": 63
+ },
+ {
+  "empresa": "elevenlabs",
+  "ats": "ashby",
+  "slug": "elevenlabs",
+  "vacantes": 88
+ },
+ {
+  "empresa": "gamma",
+  "ats": "ashby",
+  "slug": "gamma",
+  "vacantes": 18
+ },
+ {
+  "empresa": "runway",
+  "ats": "ashby",
+  "slug": "runway",
+  "vacantes": 3
+ },
+ {
+  "empresa": "sierra",
+  "ats": "ashby",
+  "slug": "sierra",
+  "vacantes": 198
+ },
+ {
+  "empresa": "toptal",
+  "ats": "lever",
+  "slug": "toptal",
+  "vacantes": 22
+ },
+ {
+  "empresa": "palantir",
+  "ats": "lever",
+  "slug": "palantir",
+  "vacantes": 309
+ },
+ {
+  "empresa": "kavak",
+  "ats": "lever",
+  "slug": "kavak",
+  "vacantes": 2
+ }
+]

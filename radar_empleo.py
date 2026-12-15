@@ -5,6 +5,15 @@ radar_empleo.py - Motor de identificacion de vacantes cotejadas contra un perfil
 Flujo: barrido multi-fuente -> normalizacion -> filtros duros (gates) -> score perfil<->vacante
        -> semaforo de 72h -> salida markdown + csv + json de corrida.
 
+El JSON de corrida (corridas/AAA-MM-DD_HHMM.json) trae las claves: fecha, total, vivas, muertas,
+ya_aplicadas, candidatas y errores. `candidatas` son las vacantes que ya pasaron ubicacion y remoto
+(son para LATAM) aunque despues mueran por preferencias del perfil; no llevan `desc` (HTML de la
+descripcion). Ese universo es el que consume exportar_web.py para el producto web sin backend.
+
+empresas.json es la lista de pizarras publicas: 71 empresas con su ATS (Greenhouse, Lever o Ashby)
+y su slug. De ahi sale la mayor parte del volumen (la fuente "Watchlist"). Si el archivo falta o
+esta mal formado, esa fuente simplemente no aporta y el motor no truena: sigue con las demas.
+
 Uso:
     python3 radar_empleo.py                          # corrida completa, guarda en corridas/
     python3 radar_empleo.py --perfil ruta/perfil.json   # usa un perfil distinto
@@ -247,15 +256,18 @@ def src_linkedin():
         time.sleep(0.4)
     return list(cards.values())
 
-WATCHLIST = os.path.join(BASE, "watchlist.json")
+WATCHLIST = os.path.join(BASE, "empresas.json")
 
 def src_watchlist():
     """Pizarras publicas de las empresas (Greenhouse/Lever/Ashby).
-    La ubicacion y la FECHA DE PUBLICACION ORIGINAL vienen del ATS, no de una bolsa que repromueve."""
+    La ubicacion y la FECHA DE PUBLICACION ORIGINAL vienen del ATS, no de una bolsa que repromueve.
+    `empresas.json` trae la lista de pizarras publicas (empresa, ats, slug, vacantes). Si el archivo
+    falta o esta roto, esta fuente simplemente no aporta (devuelve []) y el motor sigue con las demas."""
     try:
         cfg = json.load(open(WATCHLIST))
     except Exception:
         return []
+    print(f"  Watchlist  {len(cfg)} empresas")
     out = []
     for e in cfg:
         ats, slug = e.get("ats"), e.get("slug")
@@ -1404,13 +1416,19 @@ def main():
         unicas.append(v)
 
     vivas, muertas, ya_aplicadas = [], [], []
+    # candidatas: vacantes que ya pasaron ubicacion y remoto (son para LATAM) aunque despues mueran
+    # por preferencias del perfil (paga, familia de titulo, anios). Es el universo que consume el
+    # exportador web (exportar_web.py), no cambia ningun gate ni el orden.
+    candidatas = []
     for v in unicas:
         motivos = []
-        for _, g in GATES:            # corta en el primer motivo: evita pedir el ATS de lo ya descartado
+        for nombre_gate, g in GATES:  # corta en el primer motivo: evita pedir el ATS de lo ya descartado
             ok, m = g(v)
             if not ok:
                 motivos.append(m)
                 break
+            if nombre_gate == "remoto":
+                candidatas.append(v)
         if motivos:
             motivo = "; ".join(motivos)
             # las ya aplicadas no son descarte: van a su propia seccion al final (#2)
@@ -1498,8 +1516,10 @@ def main():
 
     md = "\n".join(lineas)
     open(os.path.join(BASE, "corridas", f"{sello}.md"), "w").write(md)
+    # candidatas sin el HTML de la descripcion (infla el archivo y el producto web no lo usa)
+    candidatas_json = [{k: x for k, x in c.items() if k != "desc"} for c in candidatas]
     json.dump(dict(fecha=sello, total=len(unicas), vivas=vivas, muertas=muertas,
-                   ya_aplicadas=ya_aplicadas, errores=errores),
+                   ya_aplicadas=ya_aplicadas, candidatas=candidatas_json, errores=errores),
               open(os.path.join(BASE, "corridas", f"{sello}.json"), "w"), ensure_ascii=False, indent=1)
     print("\n" + md)
 
